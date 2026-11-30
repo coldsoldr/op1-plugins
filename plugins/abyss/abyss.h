@@ -9,8 +9,9 @@
 #define COOP_ABYSS_H
 #include <stdint.h>
 
-#define ABYSS_BANDS 45                      /* log bands, 5 an octave, 21.5 Hz .. 11,025 Hz (band b: 11025 x
-                                               2^((b - 45) / 5) .. 11025 x 2^((b - 44) / 5)) */
+#define ABYSS_BANDS 20                      /* 0.3: log bands, 4 an octave, up to 5,512 Hz (band b: 5512.5 x
+                                               2^((b - 20) / 4) .. 5512.5 x 2^((b - 19) / 4); band 0 also takes the
+                                               bins under 174 Hz) */
 #define ABYSS_MAGIC 0x53594241u             /* "ABYS" */
 
 /* AbyssDisplay.flags */

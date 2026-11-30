@@ -52,11 +52,14 @@ struct Decimator {
   int16_t* in() { return x + kHistory; }
 };
 
+// 0.3: ten samples of history, not nine, so that in() is 4-byte aligned and the stage before (an interpolator's or
+// the kernel's word stores) can write straight into it. The kernel reads x[0 .. n + 9] for n outputs pairs: the
+// newest sample waits for the next call (one sample more of delay, the same filter).
 struct Interpolator {
-  static const int32_t kHistory = 9;
-  alignas(4) int16_t x[kHistory + kMaxIn / 2 + 1];
+  static const int32_t kHistory = 10;
+  alignas(4) int16_t x[kHistory + kMaxIn / 2 + 2];
   void Init() { for (int32_t i = 0; i < kHistory; ++i) x[i] = 0; }
-  // n samples (copied to x + kHistory by the caller) -> 2n out
+  // n samples (written to in() by the caller) -> 2n out
   void Run(int16_t* out, int32_t n) {
     Interpolate(x, out, n);
     for (int32_t i = 0; i < kHistory; ++i) x[i] = x[n + i];

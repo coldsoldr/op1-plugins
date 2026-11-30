@@ -19,12 +19,12 @@
   "cflags": [
     "-fno-tree-loop-distribute-patterns"
   ],
-  "scratch": 54816,
+  "scratch": 19488,
   "screen": {"svg": "abyss.svg", "symbol": "SCREEN_abyss"},
   "defaults": [18022, 19661, 9830, 14746],
   "controls": [
     {"id": "grain", "name": "grain", "action": "fn_turn", "encoder": "blue", "word": 5, "kind": "steps",
-     "steps": ["50 ms", "64 ms", "80 ms", "100 ms"], "default": 2},
+     "steps": ["40 ms", "50 ms", "64 ms", "80 ms"], "default": 2},
     {"id": "interval", "name": "interval", "action": "click", "encoder": "white", "word": 6, "kind": "steps",
      "steps": ["oct", "5th", "oct+5"], "default": 0, "wrap": true},
     {"id": "drift", "name": "drift", "action": "fn_turn", "encoder": "white", "word": 7, "kind": "continuous",
@@ -32,6 +32,6 @@
     {"id": "freeze", "name": "freeze", "action": "click", "encoder": "orange", "kind": "latch", "bit": 0}
   ],
   "author": "coldsoldr",
-  "version": "0.2",
-  "description": "ABYSS, coldsoldr's spectral reverb: the tail held as a magnitude per frequency bin and played back with random phases, inspired by Geraint Luff's Atlantis reverb (algorithm description only). GPL-3.0-or-later with the OP-1 firmware permission; the shared spectral FFT kernel and the half-rate path's halfband filters (Clouds, Emilie Gillet, MIT). Mono sum into the tail at 22.05 kHz, two independent random-phase sides out (full width), the dry untouched. Blue decay (0.2-20 s), green tone (high damping corner 1.5-16 kHz), white shimmer, orange mix; fn + blue grain (50 / 64 / 80 / 100 ms), white click interval (oct / 5th / oct+5), fn + white drift (0-1200 cents/s, shift + fn + white: fine); orange click freezes the tail."
+  "version": "0.3",
+  "description": "ABYSS, coldsoldr's spectral reverb: the tail held as a magnitude per frequency bin and played back with random phases, inspired by Geraint Luff's Atlantis reverb (algorithm description only). GPL-3.0-or-later with the OP-1 firmware permission; the shared spectral FFT kernel and the half-rate path's halfband filters (Clouds, Emilie Gillet, MIT). 0.3, the light build: the tail at 11.025 kHz (to about 5 kHz), one 1024-point FFT a hop each way at 50 % overlap, the right side from the same inverse output half a period on (full width), the dry untouched. Blue decay (0.2-20 s), green tone (high damping corner 1-5 kHz), white shimmer, orange mix; fn + blue grain (40 / 50 / 64 / 80 ms), white click interval (oct / 5th / oct+5), fn + white drift (0-1200 cents/s, shift + fn + white: fine); orange click freezes the tail."
 }

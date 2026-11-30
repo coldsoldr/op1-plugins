@@ -31,6 +31,8 @@ inline uint32_t Abs2(uint32_t a)
     V2 r = __builtin_bfin_abs_fr2x16(reinterpret_cast<V2 &>(a));
     return reinterpret_cast<U32A &>(r);
 }
+/* the bit length of 0 < x < 2^31: 31 - its redundant sign bits (SIGNBITS; the C library's clz is a call) */
+inline int32_t BitLen(int32_t x) { return 31 - __builtin_bfin_norm_fr1x32(x); }
 #else
 inline int32_t Fr(int32_t a, int32_t b) { return (a == -32768 && b == -32768) ? 32767 : (a * b) >> 15; }
 inline uint32_t MulFr2(uint32_t a, uint32_t b)
@@ -52,6 +54,15 @@ inline int16_t AddSat16(int16_t a, int16_t b)
 {
     const int32_t v = a + b;
     return static_cast<int16_t>(v > 32767 ? 32767 : (v < -32768 ? -32768 : v));
+}
+inline int32_t BitLen(int32_t x)
+{
+    int32_t n = 0;
+    while (x) {
+        ++n;
+        x >>= 1;
+    }
+    return n;
 }
 inline uint32_t Abs2(uint32_t a)
 {
