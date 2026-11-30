@@ -1,2 +1,3 @@
 coldsoldr/co-op 6ca3522127307e804876a84aeda0b10765ccda67
 firmware/plugins/<name> and firmware/sdk, copied unchanged by tools/sync_coop.py
+only abyss,prism,shared: coldsoldr/co-op 41d007ae872b1d198cc2549e5065bcd06a7d2442 (tools/sync_coop.py --only)
